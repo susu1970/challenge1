@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Challenge 1 - Multi Subject Auth Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero card">
+        <h1>多主体认证与会话管理 Demo</h1>
+        <p>支持 Member / Community Staff / Platform Staff，支持 Password / OTP / Passkey，含可选 MFA。</p>
+        <div id="accountHints" class="hint-list"></div>
+      </section>
+
+      <section class="card form-card">
+        <h2>登录面板</h2>
+        <div class="form-grid">
+          <label>主体类型
+            <select id="subjectType">
+              <option value="member">Member</option>
+              <option value="community_staff">Community Staff</option>
+              <option value="platform_staff">Platform Staff</option>
+            </select>
+          </label>
+          <label>用户名
+            <input id="username" placeholder="例如 member.alice" />
+          </label>
+          <label>密码
+            <input id="password" type="password" placeholder="密码登录使用" />
+          </label>
+          <label>设备名称
+            <input id="deviceLabel" placeholder="例如 MacBook Chrome" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="passwordLoginBtn">Password 登录</button>
+          <button id="requestOtpBtn">请求 OTP</button>
+          <button id="otpLoginBtn">OTP 登录</button>
+          <button id="registerPasskeyBtn">注册 Passkey</button>
+          <button id="passkeyLoginBtn">Passkey 登录</button>
+          <button id="logoutBtn" class="secondary">退出当前会话</button>
+        </div>
+
+        <div class="otp-row">
+          <label>OTP / MFA 验证码
+            <input id="otpCode" placeholder="输入6位验证码" />
+          </label>
+          <button id="verifyMfaBtn" class="secondary">验证 MFA</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>当前登录态</h2>
+        <pre id="mePane">尚未登录</pre>
+      </section>
+
+      <section class="card">
+        <h2>多设备会话</h2>
+        <div class="actions compact">
+          <button id="refreshSessionsBtn" class="secondary">刷新会话列表</button>
+        </div>
+        <div id="sessionsPane" class="sessions"></div>
+      </section>
+
+      <section class="card">
+        <h2>服务端概览（演示用）</h2>
+        <pre id="storePane"></pre>
+      </section>
+
+      <section class="card">
+        <h2>操作日志</h2>
+        <pre id="logPane"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
